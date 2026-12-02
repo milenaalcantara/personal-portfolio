@@ -1,0 +1,58 @@
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 600 360"
+  fill="none"
+>
+  <defs>
+    <linearGradient
+      id="ribbon"
+      x1="70"
+      y1="280"
+      x2="520"
+      y2="80"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0" stop-color="#B49AF5"/>
+      <stop offset=".15" stop-color="#DCD1F8"/>
+      <stop offset=".30" stop-color="#F5E9FF"/>
+      <stop offset=".48" stop-color="#B49AF5"/>
+      <stop offset=".65" stop-color="#7955D9"/>
+      <stop offset=".82" stop-color="#DCD1F8"/>
+      <stop offset="1" stop-color="#B49AF5"/>
+    </linearGradient>
+
+    <linearGradient
+      id="highlight"
+      x1="300"
+      y1="50"
+      x2="300"
+      y2="320"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop stop-color="#FFFFFF" stop-opacity=".65"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#7955D9" stop-opacity=".25"/>
+    </linearGradient>
+
+    <path
+      id="ribbon-shape"
+      d="
+        M 178 122
+        C 65 156, 10 218, 45 270
+        C 91 338, 272 300, 414 230
+        C 543 166, 595 96, 548 62
+        C 510 34, 423 62, 365 85
+        L 385 115
+        C 457 83, 508 80, 517 104
+        C 531 140, 443 197, 338 241
+        C 225 289, 108 294, 96 250
+        C 84 218, 125 182, 192 155
+        Z
+      "
+    />
+  </defs>
+
+  <use href="#ribbon-shape" fill="url(#ribbon)"/>
+  <use href="#ribbon-shape" fill="url(#highlight)"/>
+</svg>

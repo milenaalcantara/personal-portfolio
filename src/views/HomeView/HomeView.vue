@@ -3,10 +3,10 @@ import { type Component } from 'vue'
 import { CardMode } from '@/models/card'
 
 import Section from '@/components/Card/Section.vue'
-import Presentation from './Sections/Presentation.vue'
 import Skills from './Sections/Skills.vue'
 import AboutMe from './Sections/AboutMe.vue'
 import Projects from './Sections/Projects.vue'
+import HeroSection from './Sections/HeroSection.vue'
 
 interface HomeSection {
   id: string
@@ -17,13 +17,6 @@ interface HomeSection {
 }
 
 const sections: readonly HomeSection[] = [
-  {
-    id: 'home',
-    firstTitle: '',
-    lastTitle: '',
-    mode: CardMode.LIGHT,
-    content: Presentation,
-  },
   {
     id: 'skills',
     firstTitle: 'Minhas',
@@ -50,6 +43,8 @@ const sections: readonly HomeSection[] = [
 
 <template>
   <main id="main-content" tabindex="-1">
+    <HeroSection />
+
     <Section
       v-for="section in sections"
       :id="section.id"
@@ -59,8 +54,9 @@ const sections: readonly HomeSection[] = [
     >
       <template v-if="section.firstTitle" #title>
         <h2
-          class="font-normal tracking-[-0.96px] leading-[56px]
-                 text-5xl text-center capitalize mb-[60px]"
+          class="font-normal tracking-[-0.96px]
+                 leading-[56px] text-5xl text-center
+                 capitalize mb-[60px]"
         >
           {{ section.firstTitle }}
           <b>{{ section.lastTitle }}</b>
