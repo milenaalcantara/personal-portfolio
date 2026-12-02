@@ -65,33 +65,64 @@ export default defineComponent({
 </script>
 
 <template>
-    <div v-for="project in projects">
-        <div 
-            class="w-full py-5 flex flex-col gap-[28px] xl:gap-[40px] items-center justify-start lg:flex-row min-w-[343px] max-w-[1216px]"
-        >
-            <div class="md:py-[39px] md:pr-[60px]">
-                <img :src="project.imgUrl" alt="Imagem do Projeto" class="rounded-[18px] w-full md:max-w-[530px]">
-            </div>
-            <div class="flex flex-col gap-[28px] lg:max-w-[582px] items-start">
-                <h1 class="text-white text-5xl leading-[56px] tracking-[-0.96px] font-extrabold">{{ project.number }}</h1>
-                <h2 class="text-white text-[32px] leading-[40px] tracking-[-0.64px] font-bold">{{ project.title }}</h2>
-                <p class="font-normal text-[#71717A] tracking-[0.32px] leading-6 text-base">{{ project.description }}</p>
-                <a :href="project.projectUrl" class="text-xl text-white" target="_blank"><FontAwesomeIcon :icon="iconShare" /></a>
-            </div>
-        </div>
+  <div
+    v-for="project in projects"
+    :key="project.number"
+    class="w-full min-w-0 max-w-[1216px]"
+  >
+    <article
+      class="flex w-full min-w-0 flex-col
+             items-center justify-start gap-[28px]
+             py-5 lg:flex-row xl:gap-[40px]"
+    >
+      <div class="w-full min-w-0 md:py-[39px] md:pr-[60px]">
+        <img
+          :src="project.imgUrl"
+          :alt="`Imagem do projeto ${project.title}`"
+          class="h-auto w-full max-w-full
+                 rounded-[18px] md:max-w-[530px]"
+        />
+      </div>
 
-        <!-- <div 
-            class="w-full py-5 flex flex-col-reverse gap-[28px] xl:gap-[40px] items-center justify-start lg:flex-row min-w-[343px] max-w-[1216px]"
+      <div
+        class="flex w-full min-w-0 flex-col
+               items-start gap-[28px] lg:max-w-[582px]"
+      >
+        <span
+          aria-hidden="true"
+          class="text-5xl font-extrabold leading-[56px]
+                 tracking-[-0.96px] text-white"
         >
-            <div class="flex flex-col gap-[28px] lg:max-w-[582px] items-start">
-                <h1 class="text-white text-5xl leading-[56px] tracking-[-0.96px] font-extrabold">{{ project.number }}</h1>
-                <h2 class="text-white text-[32px] leading-[40px] tracking-[-0.64px] font-bold">{{ project.title }}</h2>
-                <p class="font-normal text-[#71717A] tracking-[0.32px] leading-6 text-base">{{ project.description }}</p>
-                <a :href="project.projectUrl" class="text-xl text-white" target="_blank"><FontAwesomeIcon :icon="iconShare" /></a>
-            </div>
-            <div class="md:py-[39px] md:pr-[60px]">
-                <img :src="project.imgUrl" alt="Imagem do Projeto" class="rounded-[18px] w-full md:max-w-[530px]">
-            </div>
-        </div> -->
-    </div>
+          {{ project.number }}
+        </span>
+
+        <h3
+          class="text-[32px] font-bold leading-[40px]
+                 tracking-[-0.64px] text-white"
+        >
+          {{ project.title }}
+        </h3>
+
+        <p
+          class="text-base font-normal leading-6
+                 tracking-[0.32px] text-[#71717A]"
+        >
+          {{ project.description }}
+        </p>
+
+        <a
+          :href="project.projectUrl"
+          :aria-label="`Acessar projeto ${project.title} (nova aba)`"
+          class="text-xl text-white"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <FontAwesomeIcon
+            :icon="iconShare"
+            aria-hidden="true"
+          />
+        </a>
+      </div>
+    </article>
+  </div>
 </template>

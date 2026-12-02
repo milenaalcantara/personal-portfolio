@@ -1,8 +1,11 @@
+
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView/HomeView.vue'
+import HomeView from '@/views/HomeView/HomeView.vue'
+import { scrollBehavior } from './scrollBehavior'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+
   routes: [
     {
       path: '/',
@@ -10,6 +13,8 @@ const router = createRouter({
       component: HomeView,
     },
   ],
+
+  scrollBehavior,
 })
 
 export default router
