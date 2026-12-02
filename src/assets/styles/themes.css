@@ -1,0 +1,38 @@
+
+:root {
+  color-scheme: light;
+
+  --theme-background: var(--palette-ivory);
+  --theme-surface: var(--palette-white);
+  --theme-text: var(--palette-midnight);
+
+  --theme-primary: var(--palette-violet);
+  --theme-on-primary: var(--palette-white);
+
+  --theme-secondary: var(--palette-lavender);
+  --theme-on-secondary: var(--palette-midnight);
+
+  --theme-accent: var(--palette-coral);
+  --theme-on-accent: var(--palette-midnight);
+
+  --theme-link: var(--palette-violet-deep);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --theme-background: var(--palette-midnight);
+  --theme-surface: var(--palette-midnight-soft);
+  --theme-text: var(--palette-ivory);
+
+  --theme-primary: var(--palette-violet-light);
+  --theme-on-primary: var(--palette-midnight);
+
+  --theme-secondary: var(--palette-lavender);
+  --theme-on-secondary: var(--palette-midnight);
+
+  --theme-accent: var(--palette-coral);
+  --theme-on-accent: var(--palette-midnight);
+
+  --theme-link: var(--palette-violet-light);
+}

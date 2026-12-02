@@ -1,9 +1,44 @@
-@import url("https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap");
-@import "tailwindcss";
 
-* {
-  box-sizing: border-box;
-  /* margin: 0; */
-  font-family: "Sora", serif;
-  font-style: normal;
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Space+Grotesk:wght@300..700&display=swap');
+
+@import 'tailwindcss';
+
+@import './styles/tokens.css';
+@import './styles/themes.css';
+@import './styles/typography.css';
+
+@theme inline {
+  /* Semantic colors */
+  --color-background: var(--theme-background);
+  --color-surface: var(--theme-surface);
+  --color-foreground: var(--theme-text);
+
+  --color-primary: var(--theme-primary);
+  --color-on-primary: var(--theme-on-primary);
+
+  --color-secondary: var(--theme-secondary);
+  --color-on-secondary: var(--theme-on-secondary);
+
+  --color-accent: var(--theme-accent);
+  --color-on-accent: var(--theme-on-accent);
+
+  --color-link: var(--theme-link);
+
+  /* Typography */
+  --font-heading: var(--font-family-heading);
+  --font-body: var(--font-family-body);
+
+  /* Border radius */
+  --radius-sm: var(--radius-small);
+  --radius-md: var(--radius-medium);
+  --radius-lg: var(--radius-large);
+}
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@layer base {
+  body {
+    background-color: var(--theme-background);
+    color: var(--theme-text);
+  }
 }
