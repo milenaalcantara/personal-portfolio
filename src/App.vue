@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
 import Footer from './components/Footer.vue';
+import ThemeToggle from '@/components/ui/ThemeToggle.vue'
 </script>
 
 <template>
+  <div class="fixed top-4 right-4 z-50">
+    <ThemeToggle />
+  </div>
   <RouterView />
   <Footer />
 </template>
