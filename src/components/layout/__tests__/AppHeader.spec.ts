@@ -74,6 +74,28 @@ describe('AppHeader', () => {
       .toBe(true)
   })
 
+  it('renders the developer name in the brand link', () => {
+    const wrapper = mountHeader()
+    const link = wrapper.get('a[href="/#home"]')
+
+    expect(link.text()).toContain('Milena Alcântara')
+  })
+
+  it('renders the professional title in the brand link', () => {
+    const wrapper = mountHeader()
+    const link = wrapper.get('a[href="/#home"]')
+
+    expect(link.text()).toContain('Software Developer')
+  })
+
+  it('declares the English language for the professional title', () => {
+    const wrapper = mountHeader()
+    const link = wrapper.get('a[href="/#home"]')
+    const title = link.get('[lang="en"]')
+
+    expect(title.text()).toBe('Software Developer')
+  })
+
   it('provides an accessible home link', () => {
     const wrapper = mountHeader()
     const link = wrapper.get('a[href="/#home"]')
