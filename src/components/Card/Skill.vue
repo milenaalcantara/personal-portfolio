@@ -1,36 +1,33 @@
-<script lang="ts">
-import { defineComponent, type PropType } from "vue";
-import { type IconDefinition } from "@fortawesome/fontawesome-common-types";
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+<script setup lang="ts">
+import type { IconDefinition } from '@fortawesome/fontawesome-common-types'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 
-export default defineComponent({
-  name: "CardSkill",
-  props: {
-    icon: {
-      type: Object as PropType<IconDefinition>,
-      required: true,
-    },
-    name: {
-      type: String,
-      required: true,
-    },
-  },
-  components: {
-    FontAwesomeIcon,
-  },
-  mounted() {
-    console.log(this.icon);
-  },
-});
+defineProps<{
+  icon: IconDefinition
+  name: string
+}>()
 </script>
 
 <template>
   <div
-    class="flex flex-col max-w-[186px] max-h-[186px] min-w-[160px] min-h-[160px] gap-8 justify-center items-center rounded border-2 border-white bg-black transition duration-0 hover:duration-300 hover:bg-white text-white hover:text-black"
+    class="flex aspect-square w-full min-w-0 max-w-[186px]
+           flex-col items-center justify-center
+           gap-4 rounded border-2 border-white
+           bg-black p-3 text-white
+           transition-colors duration-300
+           hover:bg-white hover:text-black
+           sm:gap-8 motion-reduce:transition-none"
   >
-    <FontAwesomeIcon :icon="icon" class="text-[56px]" />
+    <FontAwesomeIcon
+      :icon="icon"
+      aria-hidden="true"
+      class="text-[40px] sm:text-[56px]"
+    />
+
     <span
-      class="w-full font-bold leading-6 text-sm text-center tracking-[-0.4px] capitalize"
+      class="w-full text-center text-sm font-bold
+             leading-6 tracking-[-0.4px] capitalize
+             wrap-break-word"
     >
       {{ name }}
     </span>

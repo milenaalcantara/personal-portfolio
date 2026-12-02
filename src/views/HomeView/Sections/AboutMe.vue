@@ -14,9 +14,13 @@ export default defineComponent({
             class="w-full min-w-0 max-w-full h-auto"
         />
         <div class="flex flex-col">
-            <h1 class="w-full text-left font-normal tracking-[-0.96px] leading-[56px] text-5xl text-center capitalize mb-[60px]">
+            <h2
+                class="w-full text-center font-normal tracking-[-0.96px]
+                    leading-[56px] text-5xl capitalize mb-[60px]
+                    md:text-left"
+            >
                 Sobre <b>Mim</b>
-            </h1>
+            </h2>
             <div class="flex flex-col gap-5">
                 <p class="font-normal text-[#71717A] tracking-[0.32px] leading-6 text-base">
                     Sou uma desenvolvedora especializada em iOS e front-end web. 
