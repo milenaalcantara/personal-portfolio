@@ -46,7 +46,7 @@ export default defineComponent({
     <img
       src="../../../assets/images/girl-banner.svg"
       alt="Girl Banner"
-      class="w-full min-w-[343px]"
+      class="w-full min-w-0 max-w-full h-auto"
     />
   </div>
 </template>

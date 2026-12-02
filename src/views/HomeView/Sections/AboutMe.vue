@@ -8,7 +8,11 @@ export default defineComponent({
 
 <template>
     <div class="w-full flex flex-col gap-[20px] md:flex-row md:gap-[88px]">
-        <img src="../../../assets/images/girl-about.svg" alt="" class="w-full min-w-[343px]">
+        <img
+            src="../../../assets/images/girl-about.svg"
+            alt=""
+            class="w-full min-w-0 max-w-full h-auto"
+        />
         <div class="flex flex-col">
             <h1 class="w-full text-left font-normal tracking-[-0.96px] leading-[56px] text-5xl text-center capitalize mb-[60px]">
                 Sobre <b>Mim</b>
