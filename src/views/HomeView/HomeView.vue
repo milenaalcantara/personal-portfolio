@@ -4,7 +4,8 @@ import { CardMode } from '@/models/card'
 
 import Section from '@/components/Card/Section.vue'
 import Skills from './Sections/Skills.vue'
-import AboutMe from './Sections/AboutMe.vue'
+import AboutSection from './Sections/AboutSection.vue'
+import ExperienceSection from './Sections/ExperienceSection.vue'
 import Projects from './Sections/Projects.vue'
 import HeroSection from './Sections/HeroSection.vue'
 
@@ -25,13 +26,6 @@ const sections: readonly HomeSection[] = [
     content: Skills,
   },
   {
-    id: 'about',
-    firstTitle: '',
-    lastTitle: '',
-    mode: CardMode.LIGHT,
-    content: AboutMe,
-  },
-  {
     id: 'projects',
     firstTitle: 'Meus',
     lastTitle: 'Projetos',
@@ -44,7 +38,8 @@ const sections: readonly HomeSection[] = [
 <template>
   <main id="main-content" tabindex="-1">
     <HeroSection />
-
+    <AboutSection />
+    <ExperienceSection />
     <Section
       v-for="section in sections"
       :id="section.id"
