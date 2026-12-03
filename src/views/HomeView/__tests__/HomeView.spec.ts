@@ -23,6 +23,7 @@ import AboutSection from '../Sections/AboutSection.vue'
 import ExperienceSection from '../Sections/ExperienceSection.vue'
 import ProjectsSection from '../Sections/ProjectsSection.vue'
 import SkillsSection from '../Sections/SkillsSection.vue'
+import ContactSection from '../Sections/ContactSection.vue'
 
 enableAutoUnmount(afterEach)
 
@@ -84,7 +85,8 @@ describe('HomeView', () => {
       .findAll('section')
       .map((section) => section.attributes('id'))
 
-    expect(sectionIds.indexOf('about')).toBeGreaterThanOrEqual(0)
+    expect(sectionIds.indexOf('about'))
+      .toBeGreaterThanOrEqual(0)
 
     expect(sectionIds.indexOf('experience')).toBeGreaterThan(
       sectionIds.indexOf('about'),
@@ -125,11 +127,7 @@ describe('HomeView', () => {
   })
 
   it('renders the projects section', () => {
-    const wrapper = mount(HomeView, {
-      global: {
-        plugins: [router],
-      },
-    })
+    const wrapper = mountHome()
 
     expect(
       wrapper.findAllComponents(ProjectsSection),
@@ -137,23 +135,40 @@ describe('HomeView', () => {
   })
 
   it('renders the skills section', () => {
-    const wrapper = mount(HomeView, {
-      global: {
-        plugins: [router],
-      },
-    })
+    const wrapper = mountHome()
 
     expect(
       wrapper.findAllComponents(SkillsSection),
     ).toHaveLength(1)
   })
 
+  it('renders the contact section', () => {
+    const wrapper = mountHome()
+
+    expect(
+      wrapper.findAllComponents(ContactSection),
+    ).toHaveLength(1)
+
+    expect(
+      wrapper.find('main section#contact').exists(),
+    ).toBe(true)
+  })
+
+  it('provides an accessible heading for the contact section', () => {
+    const wrapper = mountHome()
+
+    const contact = wrapper.get('section#contact')
+
+    expect(contact.attributes('aria-labelledby'))
+      .toBe('contact-title')
+
+    const heading = contact.get('h2#contact-title')
+
+    expect(heading.text().trim()).not.toBe('')
+  })
+
   it('renders all main sections in the correct order', () => {
-    const wrapper = mount(HomeView, {
-      global: {
-        plugins: [router],
-      },
-    })
+    const wrapper = mountHome()
 
     const sectionIds = wrapper
       .findAll('main section[id]')
@@ -165,15 +180,12 @@ describe('HomeView', () => {
       'experience',
       'projects',
       'skills',
+      'contact',
     ])
   })
 
   it('groups experience and projects in the same layout container', () => {
-    const wrapper = mount(HomeView, {
-      global: {
-        plugins: [router],
-      },
-    })
+    const wrapper = mountHome()
 
     const experience = wrapper.get('#experience')
     const projects = wrapper.get('#projects')
@@ -184,11 +196,7 @@ describe('HomeView', () => {
   })
 
   it('navigates from the hero to the projects section', async () => {
-    const wrapper = mount(HomeView, {
-      global: {
-        plugins: [router],
-      },
-    })
+    const wrapper = mountHome()
 
     await wrapper
       .get('#home')
@@ -198,7 +206,6 @@ describe('HomeView', () => {
     await flushPromises()
 
     expect(router.currentRoute.value.name).toBe('home')
-
     expect(router.currentRoute.value.hash).toBe('#projects')
 
     expect(wrapper.find('#projects').exists()).toBe(true)

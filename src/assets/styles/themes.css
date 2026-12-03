@@ -1,4 +1,3 @@
-
 :root {
   color-scheme: light;
 
@@ -16,6 +15,13 @@
   --theme-on-accent: var(--palette-midnight);
 
   --theme-link: var(--palette-violet-deep);
+
+  /* Contact banner */
+  --theme-contact-background: var(--palette-violet-plum);
+  --theme-contact-background-end: var(--palette-violet-midnight);
+  --theme-contact-foreground: var(--palette-white);
+  --theme-contact-action-background: var(--palette-white);
+  --theme-contact-action-foreground: var(--palette-violet-deep);
 }
 
 :root[data-theme='dark'] {

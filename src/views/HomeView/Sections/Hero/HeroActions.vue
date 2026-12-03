@@ -1,42 +1,16 @@
-
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 
 import {
-  faGithub,
-  faLinkedinIn,
-} from '@fortawesome/free-brands-svg-icons'
-
-import {
   faCode,
   faDownload,
-  faEnvelope,
 } from '@fortawesome/free-solid-svg-icons'
+
+import SocialLinks from '@/components/ui/SocialLinks.vue'
 
 const resumeUrl =
   `${import.meta.env.BASE_URL}documents/milena-alcantara-curriculo.pdf`
-
-const socialLinks = [
-  {
-    name: 'LinkedIn',
-    url: 'https://www.linkedin.com/in/milimaalc/',
-    icon: faLinkedinIn,
-    external: true,
-  },
-  {
-    name: 'GitHub',
-    url: 'https://github.com/milenaalcantara',
-    icon: faGithub,
-    external: true,
-  },
-  {
-    name: 'E-mail',
-    url: 'mailto:milimaalc.dev@gmail.com',
-    icon: faEnvelope,
-    external: false,
-  },
-] as const
 </script>
 
 <template>
@@ -70,32 +44,7 @@ const socialLinks = [
     </div>
 
     <!-- Professional social links -->
-    <ul
-      aria-label="Redes profissionais e contato"
-      class="flex items-center gap-3"
-    >
-      <li
-        v-for="social in socialLinks"
-        :key="social.name"
-      >
-        <a
-          :href="social.url"
-          :target="social.external ? '_blank' : undefined"
-          :rel="social.external ? 'noopener noreferrer' : undefined"
-          :aria-label="
-            social.external
-              ? `${social.name} (nova aba)`
-              : 'Enviar e-mail'
-          "
-          class="social-link"
-        >
-          <FontAwesomeIcon
-            :icon="social.icon"
-            aria-hidden="true"
-          />
-        </a>
-      </li>
-    </ul>
+    <SocialLinks />
   </div>
 </template>
 
@@ -130,17 +79,5 @@ const socialLinks = [
 .hero-action--secondary {
   @apply border border-link text-link
     hover:bg-secondary hover:text-on-secondary;
-}
-
-.social-link {
-  @apply inline-flex size-11 items-center
-    justify-center rounded-lg
-    bg-surface text-xl text-foreground
-    transition-colors duration-150
-    hover:bg-secondary hover:text-on-secondary
-    focus-visible:outline-2
-    focus-visible:outline-offset-4
-    focus-visible:outline-primary
-    motion-reduce:transition-none;
 }
 </style>

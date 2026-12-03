@@ -125,14 +125,14 @@ describe('MobileNavigation', () => {
       .toBe('false')
   })
 
-  it('renders all navigation links', async () => {
+  it('renders all navigation links in the correct order', async () => {
     const wrapper = mountNavigation()
 
     await wrapper.get('button').trigger('click')
 
     const links = wrapper.findAll('nav a')
 
-    expect(links).toHaveLength(5)
+    expect(links).toHaveLength(6)
 
     expect(links.map((link) => link.text())).toEqual([
       'Início',
@@ -140,6 +140,7 @@ describe('MobileNavigation', () => {
       'Experiência',
       'Projetos',
       'Competências',
+      'Contato',
     ])
 
     expect(wrapper.get('nav').attributes('aria-label'))
@@ -150,8 +151,9 @@ describe('MobileNavigation', () => {
     '#home',
     '#about',
     '#experience',
-    '#skills',
     '#projects',
+    '#skills',
+    '#contact',
   ])('navigates to %s and closes the menu', async (hash) => {
     const wrapper = mountNavigation()
 
@@ -159,16 +161,21 @@ describe('MobileNavigation', () => {
     await wrapper.get(`a[href="/${hash}"]`).trigger('click')
     await flushPromises()
 
+    expect(router.currentRoute.value.name).toBe('home')
     expect(router.currentRoute.value.hash).toBe(hash)
 
     expect(wrapper.get('#mobile-navigation').isVisible())
       .toBe(false)
+
+    expect(wrapper.get('button').attributes('aria-expanded'))
+      .toBe('false')
   })
 
   it('closes the menu when Escape is pressed', async () => {
     const wrapper = mountNavigation()
 
     await wrapper.get('button').trigger('click')
+
     await wrapper.get('nav a').trigger('keydown', {
       key: 'Escape',
     })

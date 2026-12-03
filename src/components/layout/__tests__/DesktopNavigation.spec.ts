@@ -49,12 +49,12 @@ describe('DesktopNavigation', () => {
     )
   })
 
-  it('renders the Competências link with the correct href', () => {
+  it('renders all navigation links in the correct order', () => {
     const wrapper = mountNavigation()
 
     const links = wrapper.findAll('a')
 
-    expect(links).toHaveLength(5)
+    expect(links).toHaveLength(6)
 
     expect(links.map((link) => link.text())).toEqual([
       'Início',
@@ -62,6 +62,7 @@ describe('DesktopNavigation', () => {
       'Experiência',
       'Projetos',
       'Competências',
+      'Contato',
     ])
   })
 
@@ -71,6 +72,7 @@ describe('DesktopNavigation', () => {
     ['Experiência', '#experience'],
     ['Projetos', '#projects'],
     ['Competências', '#skills'],
+    ['Contato', '#contact'],
   ])('renders the %s link with the correct href', (label, hash) => {
     const wrapper = mountNavigation()
 
@@ -83,8 +85,9 @@ describe('DesktopNavigation', () => {
     '#home',
     '#about',
     '#experience',
-    '#skills',
     '#projects',
+    '#skills',
+    '#contact',
   ])('navigates to %s when its link is clicked', async (hash) => {
     const wrapper = mountNavigation()
 

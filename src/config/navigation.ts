@@ -30,4 +30,9 @@ export const navigationItems: readonly NavigationItem[] = [
     label: 'Competências',
     href: '#skills',
   },
+  {
+    id: 'contact',
+    label: 'Contato',
+    href: '#contact',
+  },
 ]
