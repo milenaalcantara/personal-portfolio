@@ -1,66 +1,31 @@
 <script setup lang="ts">
-import { type Component } from 'vue'
-import { CardMode } from '@/models/card'
-
-import Section from '@/components/Card/Section.vue'
-import Skills from './Sections/Skills.vue'
+import HeroSection from './Sections/HeroSection.vue'
 import AboutSection from './Sections/AboutSection.vue'
 import ExperienceSection from './Sections/ExperienceSection.vue'
-import Projects from './Sections/Projects.vue'
-import HeroSection from './Sections/HeroSection.vue'
-
-interface HomeSection {
-  id: string
-  firstTitle: string
-  lastTitle: string
-  mode: CardMode
-  content: Component
-}
-
-const sections: readonly HomeSection[] = [
-  {
-    id: 'skills',
-    firstTitle: 'Minhas',
-    lastTitle: 'Skills',
-    mode: CardMode.DARK,
-    content: Skills,
-  },
-  {
-    id: 'projects',
-    firstTitle: 'Meus',
-    lastTitle: 'Projetos',
-    mode: CardMode.DARK,
-    content: Projects,
-  },
-]
+import ProjectsSection from './Sections/ProjectsSection.vue'
+import SkillsSection from './Sections/SkillsSection.vue'
 </script>
 
 <template>
   <main id="main-content" tabindex="-1">
     <HeroSection />
-    <AboutSection />
-    <ExperienceSection />
-    <Section
-      v-for="section in sections"
-      :id="section.id"
-      :key="section.id"
-      :mode="section.mode"
-      class="scroll-mt-24"
-    >
-      <template v-if="section.firstTitle" #title>
-        <h2
-          class="font-normal tracking-[-0.96px]
-                 leading-[56px] text-5xl text-center
-                 capitalize mb-[60px]"
-        >
-          {{ section.firstTitle }}
-          <b>{{ section.lastTitle }}</b>
-        </h2>
-      </template>
 
-      <template #content>
-        <component :is="section.content" />
-      </template>
-    </Section>
+    <AboutSection />
+
+    <div
+      class="mx-auto grid w-full max-w-7xl
+             grid-cols-1 items-start gap-12
+             px-4 py-12
+             sm:px-6 sm:py-16
+             lg:grid-cols-2 lg:gap-12
+             lg:px-12 lg:py-20
+             xl:gap-16"
+    >
+      <ExperienceSection />
+
+      <ProjectsSection />
+    </div>
+
+    <SkillsSection />
   </main>
 </template>

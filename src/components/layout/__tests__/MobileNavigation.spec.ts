@@ -138,8 +138,8 @@ describe('MobileNavigation', () => {
       'Início',
       'Sobre',
       'Experiência',
-      'Skills',
       'Projetos',
+      'Competências',
     ])
 
     expect(wrapper.get('nav').attributes('aria-label'))
