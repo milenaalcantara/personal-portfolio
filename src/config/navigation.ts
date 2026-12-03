@@ -11,14 +11,19 @@ export const navigationItems: readonly NavigationItem[] = [
     href: '#home',
   },
   {
-    id: 'skills',
-    label: 'Skills',
-    href: '#skills',
-  },
-  {
     id: 'about',
     label: 'Sobre',
     href: '#about',
+  },
+  {
+    id: 'experience',
+    label: 'Experiência',
+    href: '#experience',
+  },
+  {
+    id: 'skills',
+    label: 'Skills',
+    href: '#skills',
   },
   {
     id: 'projects',

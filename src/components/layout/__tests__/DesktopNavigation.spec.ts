@@ -49,16 +49,27 @@ describe('DesktopNavigation', () => {
     )
   })
 
-  it('renders all navigation links', () => {
+  it('renders all navigation links in the correct order', () => {
     const wrapper = mountNavigation()
 
-    expect(wrapper.findAll('a')).toHaveLength(4)
+    const links = wrapper.findAll('a')
+
+    expect(links).toHaveLength(5)
+
+    expect(links.map((link) => link.text())).toEqual([
+      'Início',
+      'Sobre',
+      'Experiência',
+      'Skills',
+      'Projetos',
+    ])
   })
 
   it.each([
     ['Início', '#home'],
-    ['Skills', '#skills'],
     ['Sobre', '#about'],
+    ['Experiência', '#experience'],
+    ['Skills', '#skills'],
     ['Projetos', '#projects'],
   ])('renders the %s link with the correct href', (label, hash) => {
     const wrapper = mountNavigation()
@@ -70,8 +81,9 @@ describe('DesktopNavigation', () => {
 
   it.each([
     '#home',
-    '#skills',
     '#about',
+    '#experience',
+    '#skills',
     '#projects',
   ])('navigates to %s when its link is clicked', async (hash) => {
     const wrapper = mountNavigation()

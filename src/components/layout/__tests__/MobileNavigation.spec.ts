@@ -130,7 +130,17 @@ describe('MobileNavigation', () => {
 
     await wrapper.get('button').trigger('click')
 
-    expect(wrapper.findAll('nav a')).toHaveLength(4)
+    const links = wrapper.findAll('nav a')
+
+    expect(links).toHaveLength(5)
+
+    expect(links.map((link) => link.text())).toEqual([
+      'Início',
+      'Sobre',
+      'Experiência',
+      'Skills',
+      'Projetos',
+    ])
 
     expect(wrapper.get('nav').attributes('aria-label'))
       .toBe('Navegação mobile')
@@ -138,8 +148,9 @@ describe('MobileNavigation', () => {
 
   it.each([
     '#home',
-    '#skills',
     '#about',
+    '#experience',
+    '#skills',
     '#projects',
   ])('navigates to %s and closes the menu', async (hash) => {
     const wrapper = mountNavigation()
