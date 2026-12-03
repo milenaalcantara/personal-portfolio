@@ -49,7 +49,7 @@ describe('DesktopNavigation', () => {
     )
   })
 
-  it('renders all navigation links in the correct order', () => {
+  it('renders the Competências link with the correct href', () => {
     const wrapper = mountNavigation()
 
     const links = wrapper.findAll('a')
@@ -60,8 +60,8 @@ describe('DesktopNavigation', () => {
       'Início',
       'Sobre',
       'Experiência',
-      'Skills',
       'Projetos',
+      'Competências',
     ])
   })
 
@@ -69,8 +69,8 @@ describe('DesktopNavigation', () => {
     ['Início', '#home'],
     ['Sobre', '#about'],
     ['Experiência', '#experience'],
-    ['Skills', '#skills'],
     ['Projetos', '#projects'],
+    ['Competências', '#skills'],
   ])('renders the %s link with the correct href', (label, hash) => {
     const wrapper = mountNavigation()
 

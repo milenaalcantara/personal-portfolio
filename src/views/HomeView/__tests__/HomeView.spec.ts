@@ -21,6 +21,8 @@ import {
 import HomeView from '../HomeView.vue'
 import AboutSection from '../Sections/AboutSection.vue'
 import ExperienceSection from '../Sections/ExperienceSection.vue'
+import ProjectsSection from '../Sections/ProjectsSection.vue'
+import SkillsSection from '../Sections/SkillsSection.vue'
 
 enableAutoUnmount(afterEach)
 
@@ -120,5 +122,85 @@ describe('HomeView', () => {
     const wrapper = mountHome()
 
     expect(wrapper.findAll('h1')).toHaveLength(1)
+  })
+
+  it('renders the projects section', () => {
+    const wrapper = mount(HomeView, {
+      global: {
+        plugins: [router],
+      },
+    })
+
+    expect(
+      wrapper.findAllComponents(ProjectsSection),
+    ).toHaveLength(1)
+  })
+
+  it('renders the skills section', () => {
+    const wrapper = mount(HomeView, {
+      global: {
+        plugins: [router],
+      },
+    })
+
+    expect(
+      wrapper.findAllComponents(SkillsSection),
+    ).toHaveLength(1)
+  })
+
+  it('renders all main sections in the correct order', () => {
+    const wrapper = mount(HomeView, {
+      global: {
+        plugins: [router],
+      },
+    })
+
+    const sectionIds = wrapper
+      .findAll('main section[id]')
+      .map((section) => section.attributes('id'))
+
+    expect(sectionIds).toEqual([
+      'home',
+      'about',
+      'experience',
+      'projects',
+      'skills',
+    ])
+  })
+
+  it('groups experience and projects in the same layout container', () => {
+    const wrapper = mount(HomeView, {
+      global: {
+        plugins: [router],
+      },
+    })
+
+    const experience = wrapper.get('#experience')
+    const projects = wrapper.get('#projects')
+
+    expect(experience.element.parentElement).toBe(
+      projects.element.parentElement,
+    )
+  })
+
+  it('navigates from the hero to the projects section', async () => {
+    const wrapper = mount(HomeView, {
+      global: {
+        plugins: [router],
+      },
+    })
+
+    await wrapper
+      .get('#home')
+      .get('a[href="/#projects"]')
+      .trigger('click')
+
+    await flushPromises()
+
+    expect(router.currentRoute.value.name).toBe('home')
+
+    expect(router.currentRoute.value.hash).toBe('#projects')
+
+    expect(wrapper.find('#projects').exists()).toBe(true)
   })
 })
