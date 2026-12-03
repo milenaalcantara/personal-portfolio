@@ -67,9 +67,7 @@ withDefaults(
 }
 
 .social-link--inverse {
-  @apply bg-white/15 text-white
-    hover:bg-white hover:text-link
-    focus-visible:outline-white;
+  @apply bg-white/15 text-white hover:bg-white hover:text-[var(--palette-violet-deep)] focus-visible:outline-white;
 }
 
 .social-link--minimal {

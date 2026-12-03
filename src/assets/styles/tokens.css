@@ -1,3 +1,7 @@
+@theme static {
+  --palette-violet-plum: #58358c;
+  --palette-violet-midnight: #352052;
+}
 
 :root {
   /* Brand colors */
@@ -8,6 +12,7 @@
   --palette-violet: #7955d9;
   --palette-violet-light: #b49af5;
   --palette-violet-deep: #7049cb;
+  --palette-violet-dark: #50319e;
   --palette-lavender: #dcd1f8;
   --palette-coral: #f3a58c;
 
