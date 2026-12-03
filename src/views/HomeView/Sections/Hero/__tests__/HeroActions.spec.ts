@@ -7,6 +7,7 @@ import {
 } from '@vue/test-utils'
 
 import HeroActions from '../HeroActions.vue'
+import SocialLinks from '@/components/ui/SocialLinks.vue'
 
 enableAutoUnmount(afterEach)
 
@@ -66,92 +67,48 @@ describe('HeroActions', () => {
     ).toBe('Milena-Alcantara-Curriculo.pdf')
   })
 
-  it('renders an accessible professional links list', () => {
-    const wrapper = mountComponent()
+  it('integrates the professional social links component', () => {
+    const wrapper = mount(HeroActions, {
+      global: {
+        stubs: {
+          RouterLink: true,
+        },
+      },
+    })
 
     expect(
-      wrapper.find(
-        'ul[aria-label="Redes profissionais e contato"]'
-      ).exists()
+      wrapper.findComponent(SocialLinks).exists(),
     ).toBe(true)
   })
 
-  it('renders exactly three professional links', () => {
-    const wrapper = mountComponent()
+  it('uses the default social links variant', () => {
+    const wrapper = mount(HeroActions, {
+      global: {
+        stubs: {
+          RouterLink: true,
+        },
+      },
+    })
 
-    expect(wrapper.findAll('ul li a')).toHaveLength(3)
+    expect(
+      wrapper.getComponent(SocialLinks).props('variant'),
+    ).toBe('default')
   })
 
-  it.each([
-    {
-      name: 'LinkedIn',
-      url: 'https://www.linkedin.com/in/milimaalc/',
-    },
-    {
-      name: 'GitHub',
-      url: 'https://github.com/milenaalcantara',
-    },
-  ])('renders the correct $name link', ({ name, url }) => {
-    const wrapper = mountComponent()
+  it('renders decorative icons for the primary actions', () => {
+    const wrapper = mount(HeroActions, {
+      global: {
+        stubs: {
+          RouterLink: RouterLinkStub,
+        },
+      },
+    })
 
-    const link = wrapper.get(
-      `a[aria-label="${name} (nova aba)"]`
-    )
+    const icons = wrapper.findAll('.hero-action svg')
 
-    expect(link.attributes('href')).toBe(url)
-  })
+    expect(icons).toHaveLength(2)
 
-  it.each([
-    'LinkedIn',
-    'GitHub',
-  ])('opens %s securely in a new tab', (name) => {
-    const wrapper = mountComponent()
-
-    const link = wrapper.get(
-      `a[aria-label="${name} (nova aba)"]`
-    )
-
-    expect(link.attributes('target')).toBe('_blank')
-
-    const rel = link.attributes('rel')?.split(/\s+/)
-
-    expect(rel).toContain('noopener')
-    expect(rel).toContain('noreferrer')
-  })
-
-  it('renders the correct email contact link', () => {
-    const wrapper = mountComponent()
-
-    const link = wrapper.get(
-      'a[aria-label="Enviar e-mail"]'
-    )
-
-    expect(link.attributes('href')).toBe(
-      'mailto:milimaalc.dev@gmail.com'
-    )
-  })
-
-  it('does not open the email link in a new tab', () => {
-    const wrapper = mountComponent()
-
-    const link = wrapper.get(
-      'a[aria-label="Enviar e-mail"]'
-    )
-
-    expect(link.attributes('target')).toBeUndefined()
-    expect(link.attributes('rel')).toBeUndefined()
-  })
-
-  it('renders an icon for every action', () => {
-    const wrapper = mountComponent()
-
-    expect(wrapper.findAll('svg')).toHaveLength(5)
-  })
-
-  it('hides decorative icons from assistive technologies', () => {
-    const wrapper = mountComponent()
-
-    wrapper.findAll('svg').forEach((icon) => {
+    icons.forEach((icon) => {
       expect(icon.attributes('aria-hidden')).toBe('true')
     })
   })
